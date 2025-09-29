@@ -1,0 +1,9 @@
+# REStake Monitoring Script with Telegram Notifications
+(by AviaOne.com)
+This bash script works with chains using another token for their fees, like AtomOne/Photon
+Get alerted with Telegram when your balance is too low, so you can be sure you always have enough to cover your Retake transaction fees.
+This is very esay to use... 
+1- Bash script
+2- Crontab
+That's it !
+https://github.com/AviaOne/scripts/tree/main/restake_monitoring_report
