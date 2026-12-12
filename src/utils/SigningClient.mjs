@@ -8,7 +8,7 @@ import {
   GasPrice
 } from "@cosmjs/stargate";
 import { sleep } from "@cosmjs/utils";
-import { makeSignDoc, Registry } from "@cosmjs/proto-signing";
+import { Registry } from "@cosmjs/proto-signing";
 import { toBase64, fromBase64 } from '@cosmjs/encoding'
 import { PubKey } from "cosmjs-types/cosmos/crypto/secp256k1/keys.js";
 import { SignMode } from "cosmjs-types/cosmos/tx/signing/v1beta1/signing.js";
@@ -156,7 +156,12 @@ function SigningClient(network, signer) {
       amount: fee.amount,
       gasLimit: fee.gas,
     }, SignMode.SIGN_MODE_DIRECT)
-    const signDoc = makeSignDoc(txBodyBytes, authInfoBytes, chainId, accountNumber);
+    const signDoc = {
+      bodyBytes: txBodyBytes,
+      authInfoBytes: authInfoBytes,
+      chainId: chainId,
+      accountNumber: Long.fromString(String(accountNumber), true),
+    };
     const { signature, signed } = await signer.signDirect(address, signDoc);
     return {
       bodyBytes: signed.bodyBytes,
